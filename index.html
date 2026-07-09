@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>mini-api demo</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 2rem; }
+      pre { background: #f4f4f4; padding: 1rem; border-radius: 6px; }
+    </style>
+  </head>
+  <body>
+    <h1>mini-api</h1>
+    <p>Open the developer console or use the buttons below to call the JSON endpoints.</p>
+    <button onclick="fetchJson('/')">GET /</button>
+    <button onclick="fetchJson('/health')">GET /health</button>
+    <pre id="output">Waiting for a request...</pre>
+
+    <script>
+      async function fetchJson(path) {
+        const response = await fetch(path);
+        const data = await response.json();
+        document.getElementById('output').textContent = JSON.stringify({ path, status: response.status, data }, null, 2);
+      }
+    </script>
+  </body>
+</html>
